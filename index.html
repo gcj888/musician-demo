@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gathering of Angels</title>
+  <link rel="stylesheet" href="https://use.typekit.net/jhl8fua.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== THEME VARIABLES ===== */
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --border: #000000;
+      --accent: #FFEB3B;
+      --spacing: 8px;
+      --font-header: 'p22-morris-troy', sans-serif;
+      --font-body: 'IBM Plex Mono', monospace;
+    }
+
+    /* ===== RESET ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: underline; }
+    a:hover { opacity: 0.7; }
+
+    /* ===== PAGE LAYOUT ===== */
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: calc(var(--spacing) * 4);
+      padding-top: calc(var(--spacing) * 6);
+    }
+
+    /* ===== HEADER ===== */
+    .artist-header {
+      margin-bottom: calc(var(--spacing) * 4);
+      padding-bottom: calc(var(--spacing) * 3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .artist-name {
+      font-family: var(--font-header);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: calc(var(--spacing) * 1);
+      letter-spacing: 0;
+    }
+
+    .artist-bio {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: calc(var(--spacing) * 2);
+      max-width: 480px;
+    }
+
+    .artist-links {
+      display: flex;
+      gap: calc(var(--spacing) * 2);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .artist-links a {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+    }
+
+    .artist-links a:hover {
+      background: var(--text);
+      color: var(--bg);
+      opacity: 1;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      margin-bottom: calc(var(--spacing) * 4);
+      padding-bottom: calc(var(--spacing) * 3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: calc(var(--spacing) * 2);
+      opacity: 0.5;
+    }
+
+    /* ===== RELEASES ===== */
+    .release {
+      margin-bottom: calc(var(--spacing) * 3);
+    }
+
+    .release:last-child {
+      margin-bottom: 0;
+    }
+
+    .release-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: calc(var(--spacing) * 1);
+    }
+
+    .release-meta {
+      font-size: 12px;
+      opacity: 0.5;
+      margin-bottom: calc(var(--spacing) * 1.5);
+    }
+
+    .release-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: calc(var(--spacing) * 1.5);
+    }
+
+    .release-links a {
+      font-size: 12px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+    }
+
+    .release-links a:hover {
+      background: var(--text);
+      color: var(--bg);
+      opacity: 1;
+    }
+
+    .embed-container {
+      margin-top: calc(var(--spacing) * 1.5);
+    }
+
+    .embed-container iframe {
+      border: none;
+      width: 100%;
+      border-radius: 0;
+    }
+
+    /* ===== SHOWS ===== */
+    .show-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: calc(var(--spacing) * 1) 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      font-size: 13px;
+    }
+
+    .show-row:last-child {
+      border-bottom: none;
+    }
+
+    .show-date {
+      flex-shrink: 0;
+      width: 90px;
+      opacity: 0.5;
+    }
+
+    .show-venue {
+      flex: 1;
+    }
+
+    .show-city {
+      opacity: 0.5;
+      margin-left: calc(var(--spacing) * 2);
+      flex-shrink: 0;
+    }
+
+    .show-ticket {
+      margin-left: calc(var(--spacing) * 2);
+      flex-shrink: 0;
+    }
+
+    .show-ticket a {
+      font-size: 11px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+    }
+
+    .show-ticket a:hover {
+      background: var(--text);
+      color: var(--bg);
+      opacity: 1;
+    }
+
+    /* ===== EMAIL SIGNUP ===== */
+    .signup-form {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .signup-input {
+      font-family: var(--font-body);
+      font-size: 13px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      width: 200px;
+      outline: none;
+    }
+
+    .signup-input:focus {
+      background: var(--accent);
+    }
+
+    .signup-button {
+      font-family: var(--font-body);
+      font-size: 13px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .signup-button:hover {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-info {
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    .page-footer {
+      margin-top: calc(var(--spacing) * 4);
+      padding-top: calc(var(--spacing) * 2);
+      font-size: 11px;
+      opacity: 0.3;
+    }
+
+    /* ===== THEME SWITCHER (demo only) ===== */
+    .theme-switcher {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      gap: 6px;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid #000;
+      padding: 6px 10px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      align-items: center;
+    }
+
+    .theme-switcher span {
+      opacity: 0.5;
+      margin-right: 4px;
+    }
+
+    .theme-btn {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #000;
+      cursor: pointer;
+      padding: 0;
+      background: none;
+    }
+
+    .theme-btn:hover {
+      opacity: 0.7;
+    }
+
+    .theme-btn.active {
+      outline: 2px solid #000;
+      outline-offset: 2px;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 600px) {
+      .page {
+        padding: calc(var(--spacing) * 3);
+        padding-top: calc(var(--spacing) * 4);
+      }
+
+      .artist-name {
+        font-size: 24px;
+      }
+
+      .show-row {
+        flex-wrap: wrap;
+        gap: 2px;
+      }
+
+      .show-city {
+        margin-left: 90px;
+      }
+
+      .show-ticket {
+        margin-left: 90px;
+      }
+
+      .signup-input {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="artist-header">
+      <h1 class="artist-name">Gathering of Angels</h1>
+      <p class="artist-bio">Music from Graham Jones. Ambient, experimental, and folk-leaning sounds from the edge of something.</p>
+      <div class="artist-links">
+        <a href="https://instagram.com/pink__frosty" target="_blank">instagram</a>
+        <a href="https://gatheringofangels.bandcamp.com/" target="_blank">bandcamp</a>
+        <a href="mailto:graham@cabbages.info">contact</a>
+      </div>
+    </header>
+
+    <!-- LATEST RELEASE -->
+    <section class="section">
+      <div class="section-label">latest</div>
+      <div class="release">
+        <div class="release-title">Ginseng</div>
+        <div class="release-meta">single &middot; 2026</div>
+        <div class="release-links">
+          <a href="https://open.spotify.com/search/gathering%20of%20angels%20ginseng" target="_blank">spotify</a>
+          <a href="https://music.apple.com/search?term=gathering+of+angels+ginseng" target="_blank">apple music</a>
+          <a href="https://gatheringofangels.bandcamp.com/" target="_blank">bandcamp</a>
+        </div>
+        <div class="embed-container">
+          <iframe style="border-radius:0" src="https://open.spotify.com/embed/search/gathering%20of%20angels%20ginseng?utm_source=generator&theme=0" width="100%" height="80" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORE RELEASES -->
+    <section class="section">
+      <div class="section-label">releases</div>
+      <div class="release">
+        <div class="release-title">Limerick in Reverse</div>
+        <div class="release-meta">single &middot; 2024</div>
+        <div class="release-links">
+          <a href="#" target="_blank">spotify</a>
+          <a href="#" target="_blank">apple music</a>
+          <a href="https://gatheringofangels.bandcamp.com/" target="_blank">bandcamp</a>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release-title">Orca - 4am</div>
+        <div class="release-meta">single &middot; 2026</div>
+        <div class="release-links">
+          <a href="#" target="_blank">spotify</a>
+          <a href="#" target="_blank">apple music</a>
+          <a href="https://gatheringofangels.bandcamp.com/" target="_blank">bandcamp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWS -->
+    <section class="section">
+      <div class="section-label">shows</div>
+      <div class="show-row">
+        <div class="show-date">3.15.26</div>
+        <div class="show-venue">The Hideout</div>
+        <div class="show-city">Brooklyn, NY</div>
+        <div class="show-ticket"><a href="#">tickets</a></div>
+      </div>
+      <div class="show-row">
+        <div class="show-date">4.2.26</div>
+        <div class="show-venue">Cafe Oto</div>
+        <div class="show-city">London, UK</div>
+        <div class="show-ticket"><a href="#">tickets</a></div>
+      </div>
+      <div class="show-row">
+        <div class="show-date">4.18.26</div>
+        <div class="show-venue">The Windmill</div>
+        <div class="show-city">Brixton, UK</div>
+        <div class="show-ticket"><a href="#">tickets</a></div>
+      </div>
+    </section>
+
+    <!-- EMAIL SIGNUP -->
+    <section class="section">
+      <div class="section-label">stay in the loop</div>
+      <form class="signup-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='thank you';">
+        <input type="email" class="signup-input" placeholder="email" required>
+        <button type="submit" class="signup-button">subscribe</button>
+      </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section">
+      <div class="section-label">booking & press</div>
+      <div class="contact-info">
+        <a href="mailto:graham@cabbages.info">graham@cabbages.info</a>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      powered by [product name]
+    </footer>
+
+  </div>
+
+  <!-- THEME SWITCHER (demo only - shows customization) -->
+  <div class="theme-switcher">
+    <span>theme</span>
+    <button class="theme-btn active" style="background: #ffffff;" onclick="setTheme('default')" title="Default"></button>
+    <button class="theme-btn" style="background: #1a1a1a;" onclick="setTheme('dark')" title="Dark"></button>
+    <button class="theme-btn" style="background: #f5f0e8;" onclick="setTheme('bone')" title="Bone"></button>
+    <button class="theme-btn" style="background: #e8edf5;" onclick="setTheme('cold')" title="Cold"></button>
+  </div>
+
+  <script>
+    const themes = {
+      default: {
+        '--bg': '#ffffff',
+        '--text': '#000000',
+        '--border': '#000000',
+        '--accent': '#FFEB3B',
+      },
+      dark: {
+        '--bg': '#111111',
+        '--text': '#e0e0e0',
+        '--border': '#333333',
+        '--accent': '#FFEB3B',
+      },
+      bone: {
+        '--bg': '#f5f0e8',
+        '--text': '#2a2218',
+        '--border': '#2a2218',
+        '--accent': '#c9a84c',
+      },
+      cold: {
+        '--bg': '#e8edf5',
+        '--text': '#1a1e2a',
+        '--border': '#1a1e2a',
+        '--accent': '#4a6fa5',
+      },
+    };
+
+    function setTheme(name) {
+      const vars = themes[name];
+      const root = document.documentElement;
+      for (const [key, value] of Object.entries(vars)) {
+        root.style.setProperty(key, value);
+      }
+      // Update theme switcher background
+      document.querySelector('.theme-switcher').style.background =
+        name === 'dark' ? 'rgba(30,30,30,0.95)' : 'rgba(255,255,255,0.95)';
+      document.querySelector('.theme-switcher').style.borderColor = vars['--border'];
+      document.querySelector('.theme-switcher span').style.color = vars['--text'];
+      // Update active button
+      document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.style.borderColor = vars['--border'];
+      });
+    }
+  </script>
+
+</body>
+</html>

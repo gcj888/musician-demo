@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Builder</title>
+  <link rel="stylesheet" href="https://use.typekit.net/jhl8fua.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400;700&family=Space+Grotesk:wght@400;700&family=Syne:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      background: #f5f5f5;
+      color: #111;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      height: 44px;
+      background: #111;
+      color: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-bar-logo {
+      font-weight: 700;
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    .top-bar-status {
+      opacity: 0.4;
+      font-size: 11px;
+    }
+
+    .publish-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      padding: 4px 14px;
+      background: #FFEB3B;
+      color: #111;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .publish-btn:hover {
+      background: #fff;
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .builder-layout {
+      display: flex;
+      height: calc(100vh - 44px);
+    }
+
+    /* ===== EDITOR PANEL ===== */
+    .editor-panel {
+      width: 380px;
+      flex-shrink: 0;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .editor-section {
+      margin-bottom: 28px;
+    }
+
+    .editor-section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      opacity: 0.4;
+      margin-bottom: 12px;
+    }
+
+    /* Template picker */
+    .template-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .template-option {
+      border: 2px solid #ddd;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      background: #fafafa;
+      transition: border-color 0.15s;
+    }
+
+    .template-option:hover {
+      border-color: #999;
+    }
+
+    .template-option.active {
+      border-color: #111;
+      background: #fff;
+    }
+
+    .template-option .template-preview {
+      height: 60px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      opacity: 0.3;
+    }
+
+    .template-option .template-label {
+      font-weight: 700;
+    }
+
+    /* Font & color pickers */
+    .picker-row {
+      margin-bottom: 14px;
+    }
+
+    .picker-label {
+      font-size: 11px;
+      margin-bottom: 6px;
+      opacity: 0.6;
+    }
+
+    .picker-select {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .picker-select:focus {
+      border-color: #111;
+    }
+
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+    }
+
+    .color-swatch {
+      width: 36px;
+      height: 36px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .color-swatch:hover {
+      border-color: #999;
+    }
+
+    .color-swatch.active {
+      border-color: #111;
+      outline: 2px solid #111;
+      outline-offset: 2px;
+    }
+
+    .color-swatch .swatch-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .color-swatch .swatch-text {
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    /* Content fields */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      margin-bottom: 4px;
+      opacity: 0.6;
+    }
+
+    .field-input {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #111;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: #111;
+    }
+
+    .field-textarea {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #111;
+      outline: none;
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .field-textarea:focus {
+      border-color: #111;
+    }
+
+    /* Release entry in editor */
+    .release-entry {
+      border: 1px solid #eee;
+      padding: 12px;
+      margin-bottom: 8px;
+      background: #fafafa;
+    }
+
+    .release-entry .field-group {
+      margin-bottom: 8px;
+    }
+
+    .release-entry .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Custom palette */
+    .custom-palette {
+      margin-top: 12px;
+    }
+
+    .custom-palette-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 11px;
+      opacity: 0.5;
+      padding: 4px 0;
+    }
+
+    .custom-palette-toggle:hover {
+      opacity: 1;
+    }
+
+    .toggle-arrow {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .custom-palette-fields {
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid #eee;
+      background: #fafafa;
+    }
+
+    .color-field {
+      margin-bottom: 10px;
+    }
+
+    .color-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .color-field-label {
+      font-size: 11px;
+      opacity: 0.6;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .color-field-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .color-picker {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #ddd;
+      padding: 0;
+      cursor: pointer;
+      background: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .color-picker::-webkit-color-swatch-wrapper {
+      padding: 2px;
+    }
+
+    .color-picker::-webkit-color-swatch {
+      border: none;
+    }
+
+    .color-hex {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      width: 80px;
+      padding: 4px 6px;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #111;
+      outline: none;
+    }
+
+    .color-hex:focus {
+      border-color: #111;
+    }
+
+    .photo-upload {
+      border: 1px dashed #ccc;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      background: #fafafa;
+      transition: border-color 0.15s;
+    }
+
+    .photo-upload:hover {
+      border-color: #111;
+    }
+
+    .photo-upload-text {
+      font-size: 11px;
+      opacity: 0.5;
+    }
+
+    .photo-upload.has-photo {
+      padding: 0;
+      border-style: solid;
+    }
+
+    .photo-upload.has-photo img {
+      width: 100%;
+      display: block;
+    }
+
+    .add-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border: 1px dashed #ccc;
+      background: none;
+      color: #999;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .add-btn:hover {
+      border-color: #111;
+      color: #111;
+    }
+
+    /* Show entry in editor */
+    .show-entry {
+      border: 1px solid #eee;
+      padding: 12px;
+      margin-bottom: 8px;
+      background: #fafafa;
+    }
+
+    .show-entry .field-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .show-entry .field-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .show-entry .field-row .field-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    /* ===== PREVIEW PANEL ===== */
+    .preview-panel {
+      flex: 1;
+      background: #e8e8e8;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    .preview-frame {
+      width: 375px;
+      min-height: 600px;
+      --p-bg: #ffffff;
+      --p-text: #000000;
+      --p-border: #000000;
+      background: var(--p-bg);
+      color: var(--p-text);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    /* ===== PREVIEW CONTENT (mirrors index.html) ===== */
+    .preview-page {
+      padding: 24px;
+      padding-top: 32px;
+    }
+
+    /* Hero image */
+    .preview-hero {
+      display: none;
+      width: 100%;
+      height: 220px;
+      background: rgba(0,0,0,0.03);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-hero-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Standard template - no hero */
+    [data-template="standard"] .preview-hero { display: none; }
+
+    /* Centered template - no hero */
+    [data-template="centered"] .preview-hero { display: none; }
+    [data-template="centered"] { text-align: center; }
+    [data-template="centered"] .artist-links { justify-content: center; }
+    [data-template="centered"] .release-links { justify-content: center; }
+    [data-template="centered"] .signup-form { justify-content: center; }
+    [data-template="centered"] .show-row { justify-content: center; gap: 12px; }
+
+    /* Hero template - big photo at top */
+    [data-template="hero"] .preview-hero {
+      display: block;
+      height: 260px;
+      margin: -32px -24px 20px -24px;
+      width: calc(100% + 48px);
+    }
+
+    /* Full bleed template - photo covers top half, content overlaps */
+    [data-template="fullbleed"] .preview-hero {
+      display: block;
+      height: 320px;
+      margin: -32px -24px 0 -24px;
+      width: calc(100% + 48px);
+    }
+
+    [data-template="fullbleed"] .artist-header {
+      position: relative;
+      margin-top: -40px;
+      padding-top: 16px;
+      z-index: 1;
+    }
+
+    [data-template="fullbleed"] .artist-name {
+      font-size: 28px !important;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .preview-page .artist-header {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--p-border);
+    }
+
+    .preview-page .artist-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .preview-page .artist-bio {
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .preview-page .artist-links {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preview-page .artist-links a {
+      text-decoration: none;
+      border: 1px solid var(--p-border);
+      padding: 2px 8px;
+      color: inherit;
+    }
+
+    .preview-page .section {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--p-border);
+    }
+
+    .preview-page .section:last-child {
+      border-bottom: none;
+    }
+
+    .preview-page .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .preview-page .release {
+      margin-bottom: 16px;
+    }
+
+    .preview-page .release:last-child {
+      margin-bottom: 0;
+    }
+
+    .preview-page .release-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .preview-page .release-meta {
+      font-size: 11px;
+      opacity: 0.5;
+      margin-bottom: 8px;
+    }
+
+    .preview-page .release-links {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .preview-page .release-links a {
+      font-size: 11px;
+      text-decoration: none;
+      border: 1px solid var(--p-border);
+      padding: 2px 6px;
+      color: inherit;
+    }
+
+    .preview-page .show-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 0;
+      font-size: 12px;
+    }
+
+    .preview-page .show-date {
+      width: 70px;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+
+    .preview-page .show-venue {
+      flex: 1;
+    }
+
+    .preview-page .show-city {
+      opacity: 0.5;
+      font-size: 11px;
+    }
+
+    .preview-page .signup-form {
+      display: flex;
+      gap: 4px;
+    }
+
+    .preview-page .signup-input {
+      font-size: 12px;
+      padding: 4px 6px;
+      border: 1px solid var(--p-border);
+      background: transparent;
+      color: inherit;
+      width: 140px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .preview-page .signup-button {
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid var(--p-border);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .preview-page .contact-info {
+      font-size: 12px;
+    }
+
+    .preview-page .contact-info a {
+      color: inherit;
+    }
+
+    .preview-page .page-footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      font-size: 10px;
+      opacity: 0.25;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 800px) {
+      .builder-layout {
+        flex-direction: column;
+      }
+
+      .editor-panel {
+        width: 100%;
+        max-height: 50vh;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .preview-panel {
+        padding: 16px;
+      }
+
+      .preview-frame {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="top-bar-logo">[product name]</div>
+      <div class="top-bar-status">all changes saved</div>
+    </div>
+    <button class="publish-btn" onclick="this.textContent='published!'; setTimeout(() => this.textContent='publish', 1500)">publish</button>
+  </div>
+
+  <div class="builder-layout">
+
+    <!-- EDITOR -->
+    <div class="editor-panel">
+
+      <!-- Template Picker -->
+      <div class="editor-section">
+        <div class="editor-section-label">template</div>
+        <div class="template-grid">
+          <div class="template-option active" onclick="selectTemplate(this, 'standard')">
+            <div class="template-preview">|</div>
+            <div class="template-label">standard</div>
+          </div>
+          <div class="template-option" onclick="selectTemplate(this, 'centered')">
+            <div class="template-preview">&mdash;</div>
+            <div class="template-label">centered</div>
+          </div>
+          <div class="template-option" onclick="selectTemplate(this, 'hero')">
+            <div class="template-preview" style="font-size:14px">&#9650;<br>&#9620;</div>
+            <div class="template-label">hero</div>
+          </div>
+          <div class="template-option" onclick="selectTemplate(this, 'fullbleed')">
+            <div class="template-preview" style="font-size:14px">&#9608;&#9608;&#9608;</div>
+            <div class="template-label">full bleed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fonts -->
+      <div class="editor-section">
+        <div class="editor-section-label">fonts</div>
+        <div class="picker-row">
+          <div class="picker-label">header</div>
+          <select class="picker-select" onchange="updateHeaderFont(this.value)">
+            <option value="'p22-morris-troy', sans-serif">P22 Morris Troy</option>
+            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+            <option value="'Syne', sans-serif">Syne</option>
+            <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
+            <option value="'DM Sans', sans-serif">DM Sans</option>
+          </select>
+        </div>
+        <div class="picker-row">
+          <div class="picker-label">body</div>
+          <select class="picker-select" onchange="updateBodyFont(this.value)">
+            <option value="'IBM Plex Mono', monospace">IBM Plex Mono</option>
+            <option value="'Inter', sans-serif">Inter</option>
+            <option value="'DM Sans', sans-serif">DM Sans</option>
+            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Colors -->
+      <div class="editor-section">
+        <div class="editor-section-label">palette</div>
+        <div class="color-swatches">
+          <button class="color-swatch active" onclick="setPalette(this, 'default')" title="Default">
+            <div class="swatch-bg" style="background:#fff"></div>
+            <div class="swatch-text" style="color:#000">Aa</div>
+          </button>
+          <button class="color-swatch" onclick="setPalette(this, 'dark')" title="Dark">
+            <div class="swatch-bg" style="background:#111"></div>
+            <div class="swatch-text" style="color:#e0e0e0">Aa</div>
+          </button>
+          <button class="color-swatch" onclick="setPalette(this, 'bone')" title="Bone">
+            <div class="swatch-bg" style="background:#f5f0e8"></div>
+            <div class="swatch-text" style="color:#2a2218">Aa</div>
+          </button>
+          <button class="color-swatch" onclick="setPalette(this, 'cold')" title="Cold">
+            <div class="swatch-bg" style="background:#e8edf5"></div>
+            <div class="swatch-text" style="color:#1a1e2a">Aa</div>
+          </button>
+          <button class="color-swatch" onclick="setPalette(this, 'forest')" title="Forest">
+            <div class="swatch-bg" style="background:#1a2e1a"></div>
+            <div class="swatch-text" style="color:#c8d8c0">Aa</div>
+          </button>
+        </div>
+
+        <div class="custom-palette" id="customPalette">
+          <div class="custom-palette-toggle" onclick="toggleCustomPalette()">
+            <span>custom palette</span>
+            <span class="toggle-arrow" id="toggleArrow">+</span>
+          </div>
+          <div class="custom-palette-fields" id="customFields" style="display:none">
+            <div class="color-field">
+              <label class="color-field-label">background</label>
+              <div class="color-field-row">
+                <input type="color" class="color-picker" id="customBg" value="#ffffff" oninput="updateCustomPalette()">
+                <input type="text" class="color-hex" id="customBgHex" value="#ffffff" oninput="syncFromHex(this, 'customBg')">
+              </div>
+            </div>
+            <div class="color-field">
+              <label class="color-field-label">text</label>
+              <div class="color-field-row">
+                <input type="color" class="color-picker" id="customText" value="#000000" oninput="updateCustomPalette()">
+                <input type="text" class="color-hex" id="customTextHex" value="#000000" oninput="syncFromHex(this, 'customText')">
+              </div>
+            </div>
+            <div class="color-field">
+              <label class="color-field-label">accent / borders</label>
+              <div class="color-field-row">
+                <input type="color" class="color-picker" id="customBorder" value="#000000" oninput="updateCustomPalette()">
+                <input type="text" class="color-hex" id="customBorderHex" value="#000000" oninput="syncFromHex(this, 'customBorder')">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="editor-section">
+        <div class="editor-section-label">content</div>
+
+        <div class="field-group">
+          <div class="field-label">artist name</div>
+          <input class="field-input" value="Gathering of Angels" oninput="updatePreview('artistName', this.value)">
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">artist photo</div>
+          <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+            <div class="photo-upload-text" id="photoUploadText">click to upload</div>
+            <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(this)">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">bio</div>
+          <textarea class="field-textarea" oninput="updatePreview('bio', this.value)">Music from Graham Jones. Ambient, experimental, and folk-leaning sounds from the edge of something.</textarea>
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">instagram</div>
+          <input class="field-input" value="@pink__frosty" oninput="updatePreview('instagram', this.value)">
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">bandcamp url</div>
+          <input class="field-input" value="https://gatheringofangels.bandcamp.com/" oninput="updatePreview('bandcamp', this.value)">
+        </div>
+
+        <div class="field-group">
+          <div class="field-label">contact email</div>
+          <input class="field-input" value="graham@cabbages.info" oninput="updatePreview('email', this.value)">
+        </div>
+      </div>
+
+      <!-- Releases -->
+      <div class="editor-section">
+        <div class="editor-section-label">releases</div>
+
+        <div class="release-entry">
+          <div class="field-group">
+            <div class="field-label">title</div>
+            <input class="field-input" value="Ginseng">
+          </div>
+          <div class="field-group">
+            <div class="field-label">type &amp; year</div>
+            <input class="field-input" value="single &middot; 2026">
+          </div>
+          <div class="field-group">
+            <div class="field-label">spotify url (auto-detects other platforms)</div>
+            <input class="field-input" value="https://open.spotify.com/track/..." placeholder="paste spotify link">
+          </div>
+        </div>
+
+        <div class="release-entry">
+          <div class="field-group">
+            <div class="field-label">title</div>
+            <input class="field-input" value="Limerick in Reverse">
+          </div>
+          <div class="field-group">
+            <div class="field-label">type &amp; year</div>
+            <input class="field-input" value="single &middot; 2024">
+          </div>
+          <div class="field-group">
+            <div class="field-label">spotify url (auto-detects other platforms)</div>
+            <input class="field-input" value="" placeholder="paste spotify link">
+          </div>
+        </div>
+
+        <button class="add-btn">+ add release</button>
+      </div>
+
+      <!-- Shows -->
+      <div class="editor-section">
+        <div class="editor-section-label">shows</div>
+
+        <div class="show-entry">
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">date</div>
+              <input class="field-input" value="3.15.26">
+            </div>
+            <div class="field-group">
+              <div class="field-label">venue</div>
+              <input class="field-input" value="The Hideout">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">city</div>
+              <input class="field-input" value="Brooklyn, NY">
+            </div>
+            <div class="field-group">
+              <div class="field-label">ticket link</div>
+              <input class="field-input" value="https://" placeholder="url">
+            </div>
+          </div>
+        </div>
+
+        <div class="show-entry">
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">date</div>
+              <input class="field-input" value="4.2.26">
+            </div>
+            <div class="field-group">
+              <div class="field-label">venue</div>
+              <input class="field-input" value="Cafe Oto">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <div class="field-label">city</div>
+              <input class="field-input" value="London, UK">
+            </div>
+            <div class="field-group">
+              <div class="field-label">ticket link</div>
+              <input class="field-input" value="https://" placeholder="url">
+            </div>
+          </div>
+        </div>
+
+        <button class="add-btn">+ add show</button>
+      </div>
+
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="preview-panel">
+      <div class="preview-frame" id="previewFrame">
+        <div class="preview-page" id="previewPage" data-template="standard">
+
+          <!-- Hero image (hidden by default, shown in hero/fullbleed templates) -->
+          <div class="preview-hero" id="pHero">
+            <div class="preview-hero-placeholder" id="pHeroPlaceholder">
+              <div style="font-size:20px; opacity:0.15;">&#9650;</div>
+              <div style="font-size:10px; opacity:0.2; margin-top:4px;">upload a photo</div>
+            </div>
+            <img id="pHeroImg" style="display:none; width:100%; height:100%; object-fit:cover;">
+          </div>
+
+          <header class="artist-header">
+            <h1 class="artist-name" id="pName">Gathering of Angels</h1>
+            <p class="artist-bio" id="pBio">Music from Graham Jones. Ambient, experimental, and folk-leaning sounds from the edge of something.</p>
+            <div class="artist-links">
+              <a href="#" id="pInstagram">instagram</a>
+              <a href="#" id="pBandcamp">bandcamp</a>
+              <a href="#" id="pContact">contact</a>
+            </div>
+          </header>
+
+          <section class="section">
+            <div class="section-label">latest</div>
+            <div class="release">
+              <div class="release-title">Ginseng</div>
+              <div class="release-meta">single &middot; 2026</div>
+              <div class="release-links">
+                <a href="#">spotify</a>
+                <a href="#">apple music</a>
+                <a href="#">bandcamp</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-label">releases</div>
+            <div class="release">
+              <div class="release-title">Limerick in Reverse</div>
+              <div class="release-meta">single &middot; 2024</div>
+              <div class="release-links">
+                <a href="#">spotify</a>
+                <a href="#">apple music</a>
+                <a href="#">bandcamp</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-label">shows</div>
+            <div class="show-row">
+              <div class="show-date">3.15.26</div>
+              <div class="show-venue">The Hideout</div>
+              <div class="show-city">Brooklyn, NY</div>
+            </div>
+            <div class="show-row">
+              <div class="show-date">4.2.26</div>
+              <div class="show-venue">Cafe Oto</div>
+              <div class="show-city">London, UK</div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-label">stay in the loop</div>
+            <div class="signup-form">
+              <input class="signup-input" placeholder="email" disabled>
+              <button class="signup-button" disabled>subscribe</button>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-label">booking & press</div>
+            <div class="contact-info">
+              <a href="#" id="pEmail">graham@cabbages.info</a>
+            </div>
+          </section>
+
+          <footer class="page-footer">
+            powered by [product name]
+          </footer>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const palettes = {
+      default: { bg: '#ffffff', text: '#000000', border: '#000000' },
+      dark:    { bg: '#111111', text: '#e0e0e0', border: '#333333' },
+      bone:    { bg: '#f5f0e8', text: '#2a2218', border: '#2a2218' },
+      cold:    { bg: '#e8edf5', text: '#1a1e2a', border: '#1a1e2a' },
+      forest:  { bg: '#1a2e1a', text: '#c8d8c0', border: '#3a5a3a' },
+    };
+
+    function setPalette(el, name) {
+      const p = palettes[name];
+      const frame = document.getElementById('previewFrame');
+      frame.style.setProperty('--p-bg', p.bg);
+      frame.style.setProperty('--p-text', p.text);
+      frame.style.setProperty('--p-border', p.border);
+
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function updateHeaderFont(font) {
+      document.querySelector('#pName').style.fontFamily = font;
+    }
+
+    function updateBodyFont(font) {
+      document.getElementById('previewPage').style.fontFamily = font;
+    }
+
+    function updatePreview(field, value) {
+      switch(field) {
+        case 'artistName':
+          document.getElementById('pName').textContent = value;
+          break;
+        case 'bio':
+          document.getElementById('pBio').textContent = value;
+          break;
+        case 'email':
+          document.getElementById('pEmail').textContent = value;
+          break;
+      }
+    }
+
+    function toggleCustomPalette() {
+      const fields = document.getElementById('customFields');
+      const arrow = document.getElementById('toggleArrow');
+      if (fields.style.display === 'none') {
+        fields.style.display = 'block';
+        arrow.textContent = '\u2212';
+      } else {
+        fields.style.display = 'none';
+        arrow.textContent = '+';
+      }
+    }
+
+    function updateCustomPalette() {
+      const bg = document.getElementById('customBg').value;
+      const text = document.getElementById('customText').value;
+      const border = document.getElementById('customBorder').value;
+
+      // Sync hex inputs
+      document.getElementById('customBgHex').value = bg;
+      document.getElementById('customTextHex').value = text;
+      document.getElementById('customBorderHex').value = border;
+
+      // Deselect preset swatches
+      document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+
+      // Apply to preview
+      const frame = document.getElementById('previewFrame');
+      frame.style.setProperty('--p-bg', bg);
+      frame.style.setProperty('--p-text', text);
+      frame.style.setProperty('--p-border', border);
+    }
+
+    function syncFromHex(hexInput, pickerId) {
+      const val = hexInput.value;
+      // Only sync if it looks like a valid hex color
+      if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+        document.getElementById(pickerId).value = val;
+        updateCustomPalette();
+      }
+    }
+
+    function selectTemplate(el, name) {
+      document.querySelectorAll('.template-option').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+
+      const page = document.getElementById('previewPage');
+      page.setAttribute('data-template', name);
+    }
+
+    function handlePhotoUpload(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          // Update editor thumbnail
+          const upload = input.parentElement;
+          upload.classList.add('has-photo');
+          upload.innerHTML = '<img src="' + e.target.result + '"><input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(this)">';
+
+          // Update preview hero
+          const heroImg = document.getElementById('pHeroImg');
+          heroImg.src = e.target.result;
+          heroImg.style.display = 'block';
+          document.getElementById('pHeroPlaceholder').style.display = 'none';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+  </script>
+
+</body>
+</html>
